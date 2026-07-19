@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Официальный портал центра занятости населения. Поиск работы и подбор персонала, актуальные вакансии, услуги для соискателей и работодателей. Выбор региона и города.">
+    <meta name="keywords" content="Центр занятости, поиск работы, вакансии, трудоустройство, соискателям, работодателям, подбор персонала, служба занятости">
+    <meta name="theme-color" content="#1466AC">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <title>Центр занятости населения</title>
+  </head>
+  <body>
+    <main>
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="container-custom topbar__inner">
+        <div class="topbar__location">
+          <svg class="icon icon--21x20 topbar__location-icon" aria-hidden="true"><use href="assets/sprite.svg#icon-location"></use></svg>
+          <div class="topbar__branch dropdown">
+            <button class="topbar__branch-toggle dropdown-toggle" type="button" id="branchDropdown" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" aria-label="Выбор филиала">
+              <span class="topbar__branch-label">Все филиалы</span>
+              <svg class="icon icon--10 topbar__branch-chevron" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <ul class="dropdown-menu topbar__branch-menu" id="branchMenu" aria-labelledby="branchDropdown"></ul>
+          </div>
+          <p class="topbar__city">г.&nbsp;<span class="topbar__city-name" data-branch-city></span></p>
+          <span class="topbar__address" data-branch-street></span>
+        </div>
+        
+        <div class="topbar__hotline">
+            <a class="topbar__hotline-phone" href="tel:88000000000">
+              <svg class="icon icon--18 icon--stroke" aria-hidden="true"><use href="assets/sprite.svg#icon-phone"></use></svg>
+              <span class="topbar__hotline-number">8 (800) 000-00-00</span>
+            </a>
+            <span class="topbar__hotline-separator" aria-hidden="true">|</span>
+            <a class="topbar__hotline-label" href="tel:88000000000">Горячая линия</a>
+        </div>
+
+        <nav class="topbar__nav" aria-label="Дополнительная навигация">
+          <button class="topbar__nav-link" type="button">
+            Кадровый центр
+            <svg class="icon icon--10 topbar__nav-chevron" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+          </button>
+          <button class="topbar__nav-link" type="button">
+            Мероприятия
+            <svg class="icon icon--10 topbar__nav-chevron" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+          </button>
+          <a class="topbar__nav-link" href="#">Контакты</a>
+        </nav>
+
+        <div class="topbar__socials" id="topbarSocials">
+          <a class="topbar__accessibility" href="#" aria-label="Версия для слабовидящих">
+            <svg class="icon icon--24" aria-hidden="true"><use href="assets/sprite.svg#icon-accessibility"></use></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- /Topbar -->
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container-custom">
+        <div class="site-header__inner">
+          <div class="site-header__brand">
+            <a class="site-header__logo" href="/">
+              <svg class="icon icon--48" aria-hidden="true"><use href="assets/sprite.svg#icon-logo"></use></svg>
+              <span class="site-header__logo-text">КАДРОВЫЙ<br>ЦЕНТР</span>
+            </a>
+            <div class="site-header__region">
+              <span class="site-header__region-icon" aria-hidden="true">
+                <svg class="site-header__region-badge" aria-hidden="true"><use href="assets/sprite.svg#icon-region-badge"></use></svg>
+                <svg class="site-header__region-emblem" aria-hidden="true"><use href="assets/sprite.svg#icon-region-krasnodar" data-branch-region-icon></use></svg>
+              </span>
+              <span class="site-header__region-text">
+                <span class="site-header__region-label" data-branch-region-label>Правительство</span>
+                <span class="site-header__region-name" data-branch-region-name>Краснодарского края</span>
+              </span>
+            </div>
+          </div>
+
+          <nav class="site-header__nav" aria-label="Основная навигация">
+            <button class="site-header__nav-link is-active" type="button" id="megaMenuOpen" aria-expanded="false" aria-controls="megaMenu">
+              Соискателям
+              <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <a class="site-header__nav-link" href="#">
+              Работодателям
+              <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+            </a>
+          </nav>
+
+          <div class="site-header__actions">
+            <form class="site-header__search site-header__search--desktop" role="search" action="#">
+              <input class="site-header__search-input" type="search" name="q" placeholder="Поиск по порталу" aria-label="Поиск по сайту">
+              <button class="site-header__search-btn" type="submit" aria-label="Найти">
+                <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-search"></use></svg>
+              </button>
+            </form>
+            <a class="btn-portal btn-portal--primary" href="#">Записаться<span class="btn-portal__suffix"> на приём</span><svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-send"></use></svg></a>
+          </div>
+
+          <div class="site-header__mobile-bar">
+            <div class="site-header__search-expand" id="searchExpand">
+              <button class="site-header__search-toggle" type="button" id="searchToggle" aria-expanded="false" aria-controls="searchExpandForm" aria-label="Открыть поиск">
+                <svg class="icon icon--20" aria-hidden="true"><use href="assets/sprite.svg#icon-search"></use></svg>
+              </button>
+              <form class="site-header__search site-header__search--expandable" id="searchExpandForm" role="search" action="#">
+                <input class="site-header__search-input" type="search" name="q" placeholder="Поиск по порталу" aria-label="Поиск по сайту" id="searchPanelInput">
+                <button class="site-header__search-btn" type="submit" aria-label="Найти">
+                  <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-search"></use></svg>
+                </button>
+              </form>
+            </div>
+            <button class="site-header__burger" type="button" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+              <svg class="icon icon--20" aria-hidden="true"><use href="assets/sprite.svg#icon-list"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+          <div class="mobile-nav__actions">
+            <a class="btn-portal btn-portal--primary" href="#">Записаться<span class="btn-portal__suffix"> на приём</span><svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-send"></use></svg></a>
+          </div>
+          <ul class="mobile-nav__list">
+            <li>
+              <button class="mobile-nav__link w-100" type="button" id="megaMenuOpenMobile">
+                Соискателям
+                <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+              </button>
+            </li>
+            <li>
+              <button class="mobile-nav__link w-100" type="button" id="megaMenuOpenEmployers">
+                Работодателям
+                <svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- /Header -->
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container-custom">
+        <div class="hero__top">
+          <div class="hero__content">
+            <h1 class="hero__title" id="heroTitle">Центр занятости населения<br><span data-branch-region-name>Краснодарского края</span></h1>
+            <p class="hero__lead">Подберем для Вас подходящие вакансии с учетом вашей профессии (специализации), должности, вида деятельности, уровня образования и квалификации, опыта и навыков работы.</p>
+            <ul class="hero__features" id="heroFeatures"></ul>
+            <a class="btn-portal btn-portal--outline hero__cta" href="#">К банку вакансий<svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-arrow-right"></use></svg></a>
+          </div>
+
+          <div class="hero__media">
+            <img src="assets/hero/triangle.png" alt="" class="hero__triangle" aria-hidden="true">
+          </div>
+
+          <div class="hero__aside" id="consult">
+            <div class="hero-form">
+              <h2 class="hero-form__title"><span class="hero-form__title-accent">Записаться</span> на консультацию</h2>
+              <form id="heroConsultForm" action="#" method="post" novalidate>
+                <label class="hero-form__field">
+                  <span class="hero-form__label">ФИО<span class="hero-form__req">*</span></span>
+                  <input class="hero-form__input" id="heroFormName" type="text" name="name" placeholder="Иванов Иван Иванович" autocomplete="name" required>
+                </label>
+                <label class="hero-form__field">
+                  <span class="hero-form__label">E-mail</span>
+                  <input class="hero-form__input" id="heroFormEmail" type="email" name="email" placeholder="email@mail.ru" autocomplete="email">
+                </label>
+                <label class="hero-form__field">
+                  <span class="hero-form__label">Телефон<span class="hero-form__req">*</span></span>
+                  <input class="hero-form__input" id="heroFormPhone" type="tel" name="phone" placeholder="+7 (999) 000-00-00" autocomplete="tel" required>
+                </label>
+                <div class="hero-form__field hero-form__skills">
+                  <div class="hero-form__skills-head">
+                    <span class="hero-form__skills-title">Навыки</span>
+                    <input type="file" id="heroResumeInput" name="resume" class="hero-form__resume-input" accept=".pdf,application/pdf" hidden>
+                    <label class="hero-form__skills-link" for="heroResumeInput">
+                      <svg class="icon icon--11 icon--stroke" aria-hidden="true"><use href="assets/sprite.svg#icon-attach-resume"></use></svg>
+                      <span class="hero-form__skills-link-text">приложить резюме</span>
+                    </label>
+                  </div>
+                  <div class="hero-form__specializations" id="heroSpecializations">
+                    <span class="hero-form__label" id="heroSpecializationsLabel">Выберите специализации из списка<span class="hero-form__req">*</span></span>
+                    <div
+                      class="hero-form__tags-field"
+                      id="heroSpecializationsField"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-haspopup="listbox"
+                      aria-controls="heroSpecializationsList"
+                      aria-labelledby="heroSpecializationsLabel"
+                      tabindex="0"
+                    >
+                      <div class="hero-form__tags" id="heroSpecializationsTags"></div>
+                      <svg class="icon icon--16 hero-form__tags-chevron" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-down"></use></svg>
+                    </div>
+                    <ul class="hero-form__options" id="heroSpecializationsList" role="listbox" aria-labelledby="heroSpecializationsLabel" hidden></ul>
+                    <input type="hidden" name="specializations" id="heroSpecializationsInput" value="">
+                  </div>
+                  <p class="hero-form__hint">Соискатель может иметь одну или несколько специализаций</p>
+                </div>
+                <button class="hero-form__submit" type="submit">Записаться онлайн<svg class="icon icon--16" aria-hidden="true"><use href="assets/sprite.svg#icon-send"></use></svg></button>
+                <p class="hero-form__success" id="heroFormSuccess" hidden>Данные заполнены корректно. Отправка будет доступна позже.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stats" id="heroStats"></div>
+      </div>
+    </section>
+    <!-- /Hero -->
+
+    <!-- Support -->
+    <section class="support-measures" aria-labelledby="supportMeasuresTitle">
+      <div class="container-custom">
+        <div class="support-measures__layout">
+          <div class="support-measures__main">
+            <div class="support-measures__head">
+              <h2 class="support-measures__title" id="supportMeasuresTitle">Меры поддержки</h2>
+              <div class="support-measures__tabs" role="tablist" aria-label="Категория мер поддержки">
+                <button class="support-measures__tab is-active" type="button" role="tab" aria-selected="true">Для соискателей</button>
+                <button class="support-measures__tab" type="button" role="tab" aria-selected="false">Для работодателей</button>
+              </div>
+              <a class="support-measures__see-all" href="#">см. все</a>
+            </div>
+            <div class="support-measures__grid" id="supportMeasuresGrid"></div>
+          </div>
+          <aside class="support-measures__promo" id="supportMeasuresPromo" aria-label="Вакансии региона"></aside>
+        </div>
+      </div>
+    </section>
+    <!-- /Support -->
+
+    <!-- Partners slider -->
+    <div class="page-content">
+      <section class="partners-slider" aria-labelledby="partnersSliderTitle">
+        <div class="container-custom">
+          <div class="partners-slider__head">
+            <h2 class="partners-slider__heading" id="partnersSliderTitle">С нами сотрудничают</h2>
+            <div class="partners-slider__nav" id="partnersSliderNav">
+              <button class="partners-slider__nav-btn" type="button" id="partnersSliderPrev" aria-label="Предыдущие партнёры">
+                <svg class="icon icon--16 partners-slider__nav-icon partners-slider__nav-icon--prev" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-right"></use></svg>
+              </button>
+              <button class="partners-slider__nav-btn" type="button" id="partnersSliderNext" aria-label="Следующие партнёры">
+                <svg class="icon icon--16 partners-slider__nav-icon" aria-hidden="true"><use href="assets/sprite.svg#icon-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="swiper partners-slider__swiper" id="partnersSlider">
+            <div class="swiper-wrapper" id="partnersSliderWrapper"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- /Partners slider -->
+
+    </main>
+
+    <!-- Mega menu -->
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <div class="mega-menu__overlay" id="megaMenuOverlay"></div>
+      <div class="mega-menu__panel" role="dialog" aria-modal="true" aria-labelledby="megaMenuTitle">
+        <div class="mega-menu__head">
+          <h2 class="mega-menu__title" id="megaMenuTitle">Соискателям</h2>
+          <button class="mega-menu__close" type="button" id="megaMenuClose" aria-label="Закрыть меню">
+            <svg class="icon icon--20" aria-hidden="true"><use href="assets/sprite.svg#icon-x-lg"></use></svg>
+          </button>
+        </div>
+
+        <div class="mega-menu__grid" id="megaMenuGrid"></div>
+
+        <div class="mega-menu__tags" id="megaMenuTags"></div>
+      </div>
+    </div>
+    <!-- /Mega menu -->
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container-custom">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <a class="site-footer__logo" href="/">
+              <svg class="icon icon--48" aria-hidden="true"><use href="assets/sprite.svg#icon-logo"></use></svg>
+              <span class="site-footer__logo-text">КАДРОВЫЙ<br>ЦЕНТР</span>
+            </a>
+            <div class="site-footer__region">
+              <span class="site-footer__region-icon" aria-hidden="true">
+                <svg class="site-footer__region-badge" aria-hidden="true"><use href="assets/sprite.svg#icon-region-badge"></use></svg>
+                <svg class="site-footer__region-emblem" aria-hidden="true"><use href="assets/sprite.svg#icon-region-krasnodar" data-branch-region-icon></use></svg>
+              </span>
+              <span class="site-footer__region-text">
+                <span class="site-footer__region-label" data-branch-region-label>Правительство</span>
+                <span class="site-footer__region-name" data-branch-region-name>Краснодарского края</span>
+              </span>
+            </div>
+          </div>
+          <div class="site-footer__top-right">
+            <p class="site-footer__location">
+              <span class="site-footer__city">г.&nbsp;<span data-branch-city></span></span>
+              <span class="site-footer__address" data-branch-street></span>
+            </p>
+            <a class="site-footer__phone" href="tel:88009999999">8&nbsp;(800)&nbsp;999-99-99</a>
+          </div>
+        </div>
+
+        <div class="site-footer__main">
+          <div class="row site-footer__grid" id="footerNavGrid"></div>
+        </div>
+
+        <div class="site-footer__sub">
+          <div class="site-footer__sub-grid">
+            <nav class="site-footer__sub-links-grid" aria-label="Правовая информация">
+                <a class="site-footer__sub-link" href="#">Защита персональных данных</a>
+                <a class="site-footer__sub-link" href="#">Противодействие терроризму</a>
+            </nav>
+            <div class="site-footer__sub-links-grid">
+              <p class="site-footer__legal-text">
+                Все права защищены. Любое копирование собственных материалов сайта разрешено с&nbsp;обязательным использованием ссылки на&nbsp;ресурс.
+              </p>
+              <p class="site-footer__copyright">
+                2025 © Кадровый центр <span data-branch-region-name>Краснодарского края</span>
+              </p>  
+            </div>
+            <a class="site-footer__bannikon" href="https://bannikon.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сделано в Bannikon">
+              <svg class="icon site-footer__bannikon-logo" aria-hidden="true"><use href="assets/sprite.svg#icon-bannikon-credit"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- /Footer -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <!-- /Scripts -->
+  </body>
+</html>
